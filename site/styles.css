@@ -250,7 +250,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .league-cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; }
 @media (max-width: 760px) { .league-cols { grid-template-columns: 1fr; } }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-table.sched { border-collapse: collapse; width: 100%; min-width: 360px; font-size: 13px; }
+table.sched { border-collapse: collapse; width: 100%; font-size: 13px; }
 table.sched th, table.sched td {
   padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
 }
