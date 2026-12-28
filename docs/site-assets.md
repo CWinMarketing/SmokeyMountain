@@ -9,5 +9,5 @@ Web-sized copies (WebP) of the images exported from Wix. Keep the original files
 
 - `photo-*` race screenshots, `schedule-*` league posters
 
-Still missing: car images for Robert Lewis and Wesley Fuge. To add a roster image,
-drop it here with the matching name and set its flag to `true` in `roster.html`.
+To add a roster image, drop it here with the matching name and set its flag to
+`true` in `roster.html`.
