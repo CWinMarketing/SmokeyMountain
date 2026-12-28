@@ -248,6 +248,13 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 
 .card .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
+/* Side-by-side event cards share rows, so titles, photos, text and buttons line up
+   even when one card's text wraps and the other's does not. */
+.event-grid { row-gap: 0; margin-bottom: -20px; }
+.event-grid .card { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; margin-bottom: 20px; }
+.event-grid .card > p { margin: 0; }
+.event-grid .actions { align-self: start; align-content: flex-start; }
+
 .sponsor-grid {
   --cols: 5; --gap: 14px;
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
