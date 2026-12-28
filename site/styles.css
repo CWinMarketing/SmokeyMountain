@@ -79,50 +79,94 @@ header.site {
   .sublogo.blueridge img, .sublogo.appalachian img { height: 72px; }
 }
 
-/* ---------------- Nav ---------------- */
-nav.pill { display: flex; justify-content: center; margin-top: 18px; }
-.pill-inner {
-  background: var(--pink);
-  border: 2px solid var(--yellow);
-  border-radius: 8px;
-  display: flex;
-  overflow: hidden;
+/* ---------------- Nav: full-width sticky top bar ---------------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(14,14,18,.82);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
 }
-.pill-inner a {
-  display: block;
-  color: #fff;
-  font-family: 'Barlow', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-  padding: 10px 18px;
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pink), var(--yellow), var(--pink));
+}
+.topbar-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+/* small logo appears once the big header logo scrolls away */
+.topbar-brand {
+  grid-column: 1; grid-row: 1; justify-self: start;
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s ease, visibility .2s;
+}
+.topbar-brand img { height: 30px; width: auto; }
+.topbar.scrolled .topbar-brand { opacity: 1; visibility: visible; }
+.nav-links { grid-column: 2; grid-row: 1; display: flex; gap: 4px; }
+.nav-links a {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
+  color: var(--text);
+  padding: 9px 15px;
+  border-radius: 999px;
+  transition: background .15s ease, color .15s ease;
 }
-.pill-inner a.current {
-  color: var(--yellow);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+.nav-links a:hover { background: rgba(236,15,158,.18); color: #fff; }
+.nav-links a.current { background: var(--pink); color: #fff; box-shadow: 0 0 18px rgba(236,15,158,.45); }
+.nav-links a:focus-visible, .hamburger:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
 .hamburger { display: none; }
 
-@media (max-width: 560px) {
-  .pill-inner { display: none; flex-direction: column; width: 100%; }
-  .pill-inner.open { display: flex; }
-  nav.pill { flex-direction: column; align-items: center; }
+@media (max-width: 760px) {
+  .topbar-inner { display: flex; justify-content: space-between; min-height: 56px; }
   .hamburger {
-    display: block;
-    background: var(--pink);
-    border: 2px solid var(--yellow);
-    color: var(--yellow);
-    font-family: 'Barlow', sans-serif;
-    font-weight: 700;
-    border-radius: 8px;
-    padding: 10px 20px;
-    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font: 600 13px 'Barlow', sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: 10px 16px;
     cursor: pointer;
   }
-  .pill-inner a { text-align: center; }
+  .bars, .bars::before, .bars::after {
+    display: block; width: 16px; height: 2px; background: var(--pink); border-radius: 2px;
+  }
+  .bars { position: relative; }
+  .bars::before, .bars::after { content: ''; position: absolute; left: 0; }
+  .bars::before { top: -5px; }
+  .bars::after { top: 5px; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    padding: 10px 16px 16px;
+    background: #101014;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 18px 30px rgba(0,0,0,.5);
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 14px 18px; }
 }
 
 /* ---------------- Typography ---------------- */
