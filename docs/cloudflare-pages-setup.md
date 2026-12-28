@@ -19,7 +19,7 @@ The static site lives in `site/` — plain HTML/CSS/JS, no build step required.
 
 - `site/shop.html` — replace the `href="#"` on the "Shop Now on Printify" button with your
   real Printify Pop-up Store URL (Printify dashboard → My Stores → Pop-up Store).
-- Fill the gaps listed in `site/assets/README.md`.
+- Fill the gaps listed in `docs/site-assets.md`.
 
 ## 3. Point your domain at it (do this last, after testing)
 

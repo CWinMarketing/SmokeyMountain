@@ -1,4 +1,4 @@
-# Assets
+# Site assets (`site/assets/`)
 
 Web-sized copies (WebP) of the images exported from Wix. Keep the original files; these are resized.
 
