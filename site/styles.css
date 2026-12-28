@@ -206,6 +206,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(236,15,158,.45); }
 .btn-primary.is-soon, .btn-primary.is-soon:hover { cursor: default; transform: none; box-shadow: 0 4px 14px rgba(236,15,158,.45); }
 .media-img.focus-left { object-position: left center; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
 .btn-secondary { background: transparent; border-color: var(--pink); color: var(--pink); }
 
 /* ---------------- Cards / grids ---------------- */
