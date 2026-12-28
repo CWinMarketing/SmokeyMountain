@@ -304,6 +304,8 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .stack .hero { margin-bottom: 0; }
 .hero.bottom { margin: 40px 0 0; }
 @media (max-width: 640px) { .hero { aspect-ratio: 16/9; } }
+/* edge-to-edge header banner on the home page */
+.hero.full { aspect-ratio: auto; height: clamp(200px, 27vw, 440px); object-position: center 62%; border-radius: 0; margin-bottom: 40px; }
 .product-img.logo.flush { padding: 0; }
 .product-img.cutout { object-fit: contain; padding: 14px; background: #34343d; }
 .cup-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
