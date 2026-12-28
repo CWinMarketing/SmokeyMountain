@@ -209,6 +209,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(236,15,158,.45); }
+.btn-primary.is-soon, .btn-primary.is-soon:hover { cursor: default; transform: none; box-shadow: 0 4px 14px rgba(236,15,158,.45); }
 .btn-secondary { background: transparent; border-color: var(--pink); color: var(--pink); }
 
 /* ---------------- Cards / grids ---------------- */
