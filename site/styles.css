@@ -313,9 +313,10 @@ table.sched .race-sponsor { color: var(--dim); }
 table.sched tr.jewel td { background: rgba(252,238,33,.08); }
 table.sched tr.special td { background: rgba(124,58,237,.18); }
 .and-more { font-family: 'Orbitron', sans-serif; font-size: 22px; color: var(--text); margin: 0 0 14px; }
-.league-logo { width: 150px; margin: 8px auto 0; }
 .series-sponsors { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 36px; margin: 0 0 22px; }
 .series-sponsors img { height: 64px; width: auto; max-width: 180px; object-fit: contain; }
+.series-sponsors.wide img { max-width: 200px; }
+@media (max-width: 639px) { .series-sponsors.wide { gap: 18px 24px; } .series-sponsors.wide img { max-width: 140px; } }
 .side-img { display: block; width: 100%; border-radius: 8px; }
 .charity-layout ul { padding-left: 18px; margin: 10px 0; }
 .charity-layout li { margin-bottom: 6px; }
