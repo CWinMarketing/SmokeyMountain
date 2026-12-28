@@ -8,6 +8,7 @@
   --bg: #0A0A0C;
   --surface: #17171B;
   --surface-2: #1F1F24;
+  --radius: 4px;
   --pink: #EC0F9E;
   --yellow: #FCEE21;
   --text: #E8E8E8;
@@ -123,7 +124,7 @@ header.site {
   white-space: nowrap;
   color: var(--text);
   padding: 9px 15px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   transition: background .15s ease, color .15s ease;
 }
 .nav-links a:hover { background: rgba(236,15,158,.18); color: #fff; }
@@ -138,7 +139,7 @@ header.site {
     margin-left: auto;
     background: transparent;
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     color: var(--text);
     font: 600 13px 'Barlow', sans-serif;
     letter-spacing: .09em;
@@ -197,7 +198,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
   text-transform: uppercase;
   font-size: 13px;
   padding: 11px 20px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   cursor: pointer;
   text-decoration: none;
   border: 2px solid transparent;
@@ -217,7 +218,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 18px;
 }
 
@@ -227,7 +228,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 
 .media-box {
   aspect-ratio: 16/9;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: repeating-linear-gradient(135deg, var(--surface-2) 0 10px, #26262d 10px 20px);
   display: flex;
   align-items: center;
@@ -243,11 +244,11 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 
 .media-img {
   display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover;
-  border-radius: 8px; margin-bottom: 14px;
+  border-radius: var(--radius); margin-bottom: 14px;
 }
 .product-img {
   display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
-  border-radius: 8px; margin-bottom: 14px; background: #fff;
+  border-radius: var(--radius); margin-bottom: 14px; background: #fff;
 }
 .product-img.logo { object-fit: contain; background: var(--surface-2); padding: 24px; }
 
@@ -264,14 +265,14 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
   display: flex; align-items: center; justify-content: center;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-size: 12px; font-weight: 600; color: var(--dim); text-align: center;
 }
 .sponsor-tile img { position: absolute; inset: 10%; width: 80%; height: 80%; object-fit: contain; }
 @media (max-width: 639px) { .sponsor-grid { --cols: 2; --gap: 10px; } }
 
 .center { text-align: center; }
-.alt { background: var(--surface); border-radius: 14px; padding: 36px 24px; }
+.alt { background: var(--surface); border-radius: var(--radius); padding: 36px 24px; }
 .stack { display: flex; flex-direction: column; gap: 44px; }
 
 /* ---------------- Driver roster ---------------- */
@@ -298,7 +299,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 @media (max-width: 800px) { .charity-layout { grid-template-columns: 1fr; } }
 .hero {
   display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover;
-  border-radius: 14px; margin-bottom: 32px;
+  border-radius: var(--radius); margin-bottom: 32px;
 }
 .stack .hero { margin-bottom: 0; }
 .hero.bottom { margin: 40px 0 0; }
@@ -319,12 +320,12 @@ table.sched tr.special td { background: rgba(124,58,237,.18); }
 .series-sponsors img { height: 64px; width: auto; max-width: 180px; object-fit: contain; }
 .series-sponsors.wide img { max-width: 200px; }
 @media (max-width: 639px) { .series-sponsors.wide { gap: 18px 24px; } .series-sponsors.wide img { max-width: 140px; } }
-.side-img { display: block; width: 100%; border-radius: 8px; }
+.side-img { display: block; width: 100%; border-radius: var(--radius); }
 .charity-layout ul { padding-left: 18px; margin: 10px 0; }
 .charity-layout li { margin-bottom: 6px; }
 
 /* ---------------- League / schedule table ---------------- */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 table.sched { border-collapse: collapse; width: 100%; font-size: 13px; }
 table.sched th, table.sched td {
   padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
