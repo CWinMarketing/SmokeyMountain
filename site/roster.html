@@ -79,18 +79,17 @@
   Object.keys(rosters).forEach(function (id) {
     var container = document.getElementById(id);
     rosters[id].forEach(function (d) {
-      var num = d[0], name = d[1];
+      var name = d[1];
       var slug = name.toLowerCase().replace(/ /g, '-');
       var card = document.createElement('div');
       card.className = 'card driver-card';
       card.innerHTML =
         (d[2]
           ? '<img class="media-img" src="assets/car-' + slug + '.webp" alt="' + name + ' race car">'
-          : '<div class="media-box"><span class="num">#' + num + '</span></div>') +
+          : '<div class="media-box"><span class="soon">Car photo coming soon</span></div>') +
         '<div class="dname">' +
           (d[3] ? '<img src="assets/name-' + slug + '.webp" alt="' + name + '">' : name) +
-        '</div>' +
-        '<div class="dim">#' + num + '</div>';
+        '</div>';
       container.appendChild(card);
     });
   });

@@ -277,7 +277,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .team-block { margin-bottom: 8px; }
 .team-block .h2 { text-align: center; }
 .driver-card { text-align: center; }
-.driver-card .num { font-family: 'Orbitron', sans-serif; font-size: 26px; color: var(--pink); }
+.driver-card .soon { font-size: 13px; font-weight: 600; color: var(--dim); }
 .driver-card .media-box, .driver-card .media-img { aspect-ratio: 16/9; margin-bottom: 10px; }
 .driver-card .dname {
   font-family: 'Orbitron', sans-serif; font-size: 13px; letter-spacing: 0.02em;
