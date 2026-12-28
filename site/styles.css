@@ -73,11 +73,11 @@ header.site {
 .main-logo img { width: 150px; height: auto; }
 
 @media (max-width: 640px) {
-  /* Main logo on top, the two team logos side by side underneath */
-  .logo-row { grid-template-columns: 1fr 1fr; justify-items: center; }
-  .main-logo { grid-column: 1 / -1; grid-row: 1; }
-  .sublogo.appalachian { justify-content: center; }
-  .sublogo.blueridge img, .sublogo.appalachian img { height: 72px; }
+  /* phones: one tight row, team logos flanking the SMR logo */
+  .logo-row { grid-template-columns: auto auto auto; justify-content: center; gap: clamp(10px, 4vw, 24px); }
+  .main-logo img { width: clamp(100px, 32vw, 150px); }
+  .sublogo.blueridge img { height: clamp(48px, 17vw, 80px); }
+  .sublogo.appalachian img { height: auto; width: clamp(76px, 26vw, 124px); }
 }
 
 /* ---------------- Nav: full-width sticky top bar ---------------- */
