@@ -251,19 +251,23 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 
 .card .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 
-.sponsor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+.sponsor-grid {
+  --cols: 6; --gap: 14px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
+}
 .sponsor-tile {
+  position: relative;
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px 10px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--dim);
-  font-weight: 600;
+  border-radius: 10px;
+  font-size: 12px; font-weight: 600; color: var(--dim); text-align: center;
 }
-
-.sponsor-tile img { height: 80px; max-width: 100%; object-fit: contain; margin: 0 auto 10px; }
+.sponsor-tile img { position: absolute; inset: 10%; width: 80%; height: 80%; object-fit: contain; }
+@media (max-width: 999px) { .sponsor-grid { --cols: 4; } }
+@media (max-width: 639px) { .sponsor-grid { --cols: 3; --gap: 10px; } }
 
 .center { text-align: center; }
 .alt { background: var(--surface); border-radius: 14px; padding: 36px 24px; }

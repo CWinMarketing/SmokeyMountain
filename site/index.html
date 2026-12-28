@@ -132,10 +132,12 @@
     if (logos[s]) {
       var logo = document.createElement('img');
       logo.src = 'assets/' + logos[s] + '.webp';
-      logo.alt = '';
+      logo.alt = s;
+      d.title = s;
       d.appendChild(logo);
+    } else {
+      d.textContent = s;
     }
-    d.appendChild(document.createTextNode(s));
     grid.appendChild(d);
   });
 </script>
