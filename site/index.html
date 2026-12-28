@@ -14,13 +14,7 @@
 <header class="site">
   <div class="wrap">
     <div class="logo-row">
-      <div class="sublogo blueridge">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 36 L16 14 L24 28 L30 18 L44 36 Z" fill="none" stroke="#3E7BD6" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="24" cy="24" r="21" stroke="#3E7BD6" stroke-width="2"/>
-        </svg>
-        <span class="name">Blue Ridge<br>Racing</span>
-      </div>
+      <div class="sublogo blueridge"><img src="assets/logo-blue-ridge.webp" alt="Blue Ridge Racing"></div>
 
       <a href="index.html" class="main-logo">
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -32,13 +26,7 @@
         <span class="name">Smokey Mountain<em>Racing</em></span>
       </a>
 
-      <div class="sublogo appalachian">
-        <span class="name">Appalachian<br>Mountain Autosport</span>
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="21" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M8 32 L20 16 L28 26 L34 18 L42 32 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-      </div>
+      <div class="sublogo appalachian"><img src="assets/logo-appalachian.webp" alt="Appalachian Mountain Autosport"></div>
     </div>
 
     <nav class="pill">
@@ -62,7 +50,7 @@
       <div class="grid-2">
         <div class="card">
           <h2 class="h2">SMR Charity Races</h2>
-          <div class="media-box">Snowball Derby — Five Flags Speedway</div>
+          <img class="media-img" src="assets/car-colton-gardner.webp" alt="Colton Gardner's #40 race car">
           <p class="dim">Twice-yearly iRacing charity events — hard racing, bigger cause.</p>
           <div class="actions">
             <a class="btn btn-primary" href="charity.html">More Info</a>
@@ -71,7 +59,7 @@
         </div>
         <div class="card">
           <h2 class="h2">League Races</h2>
-          <div class="media-box">Multi-truck battle, league competition</div>
+          <img class="media-img" src="assets/car-garrett-jarnagin.webp" alt="Garrett Jarnagin's #32 race car">
           <p class="dim">Weekly series across Wednesday Night Dash &amp; Spartan Simracing League.</p>
           <div class="actions">
             <a class="btn btn-primary" href="league.html">Schedules and Info</a>
@@ -84,15 +72,15 @@
       <h1 class="h1" style="margin-bottom:24px;">Team Store</h1>
       <div class="grid-3">
         <div class="card">
-          <div class="media-box">SMR Shop Tee</div>
+          <img class="product-img" src="assets/product-smr-hoodie.webp" alt="Gray hoodie with mountain logo">
           <div style="font-weight:700;">SMR Shop</div>
         </div>
         <div class="card">
-          <div class="media-box">Blue Ridge Racing Tee</div>
+          <img class="product-img logo" src="assets/logo-blue-ridge.webp" alt="">
           <div style="font-weight:700; color:var(--blueridge);">Blue Ridge Racing</div>
         </div>
         <div class="card">
-          <div class="media-box">Appalachian Autosport Tee</div>
+          <img class="product-img" src="assets/product-appalachian-tee.webp" alt="Black Appalachian Mountain Autosport t-shirt">
           <div style="font-weight:700;">Appalachian Mountain Autosport</div>
         </div>
       </div>
@@ -122,11 +110,21 @@
   var sponsors = ["SMR Shop", "James E. Ellis, P.L.S.", "French Broad Water & Fire Rescue",
     "Spartan Simracing Graphix", "Stadium Scene TV", "Outlier Speed Co.",
     "AppalachianChillBilly", "NC State Defense Force"];
+  var logos = {
+    "French Broad Water & Fire Rescue": "sponsor-french-broad",
+    "AppalachianChillBilly": "sponsor-chillbilly"
+  };
   var grid = document.getElementById('sponsorGrid');
   sponsors.forEach(function (s) {
     var d = document.createElement('div');
     d.className = 'sponsor-tile';
-    d.textContent = s;
+    if (logos[s]) {
+      var logo = document.createElement('img');
+      logo.src = 'assets/' + logos[s] + '.webp';
+      logo.alt = '';
+      d.appendChild(logo);
+    }
+    d.appendChild(document.createTextNode(s));
     grid.appendChild(d);
   });
 </script>

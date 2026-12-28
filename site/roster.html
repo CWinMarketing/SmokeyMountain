@@ -14,13 +14,7 @@
 <header class="site">
   <div class="wrap">
     <div class="logo-row">
-      <div class="sublogo blueridge">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 36 L16 14 L24 28 L30 18 L44 36 Z" fill="none" stroke="#3E7BD6" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="24" cy="24" r="21" stroke="#3E7BD6" stroke-width="2"/>
-        </svg>
-        <span class="name">Blue Ridge<br>Racing</span>
-      </div>
+      <div class="sublogo blueridge"><img src="assets/logo-blue-ridge.webp" alt="Blue Ridge Racing"></div>
 
       <a href="index.html" class="main-logo">
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -32,13 +26,7 @@
         <span class="name">Smokey Mountain<em>Racing</em></span>
       </a>
 
-      <div class="sublogo appalachian">
-        <span class="name">Appalachian<br>Mountain Autosport</span>
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="21" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M8 32 L20 16 L28 26 L34 18 L42 32 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-      </div>
+      <div class="sublogo appalachian"><img src="assets/logo-appalachian.webp" alt="Appalachian Mountain Autosport"></div>
     </div>
 
     <nav class="pill">
@@ -83,19 +71,27 @@
 </footer>
 
 <script>
+  // [number, name, has car image, has name-plate image]
   var rosters = {
-    teamSMR: [["40","Colton Gardner"],["49","Chris Fuge"],["21","JP Jones"],["32","Garrett Jarnagin"]],
-    teamBR: [["14","Robert Lewis"],["19","Connor Fuge"],["2","Jacob Barker"]],
-    teamAMA: [["18","Hunter Hughes"],["68","Wesley Fuge"]]
+    teamSMR: [["40","Colton Gardner",true,true],["49","Chris Fuge",true,true],["21","JP Jones",false,true],["32","Garrett Jarnagin",true,false]],
+    teamBR: [["14","Robert Lewis",false,false],["19","Connor Fuge",true,true],["2","Jacob Barker",false,true]],
+    teamAMA: [["18","Hunter Hughes",true,true],["68","Wesley Fuge",false,true]]
   };
   Object.keys(rosters).forEach(function (id) {
     var container = document.getElementById(id);
-    rosters[id].forEach(function (pair) {
+    rosters[id].forEach(function (d) {
+      var num = d[0], name = d[1];
+      var slug = name.toLowerCase().replace(/ /g, '-');
       var card = document.createElement('div');
       card.className = 'card driver-card';
       card.innerHTML =
-        '<div class="media-box"><span class="num">#' + pair[0] + '</span></div>' +
-        '<div class="dname">' + pair[1] + '</div>';
+        (d[2]
+          ? '<img class="media-img" src="assets/car-' + slug + '.webp" alt="' + name + ' race car">'
+          : '<div class="media-box"><span class="num">#' + num + '</span></div>') +
+        '<div class="dname">' +
+          (d[3] ? '<img src="assets/name-' + slug + '.webp" alt="' + name + '">' : name) +
+        '</div>' +
+        '<div class="dim">#' + num + '</div>';
       container.appendChild(card);
     });
   });

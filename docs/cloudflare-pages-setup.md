@@ -8,6 +8,7 @@ The static site lives in `site/` — plain HTML/CSS/JS, no build step required.
 2. Go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
 3. Authorize Cloudflare to access the `CWinMarketing/SmokeyMountain` GitHub repo and select it.
 4. Build settings:
+   - **Production branch:** `claude/smokey-mountain-redesign-e6h7ql` (`main` does not have the site yet)
    - **Framework preset:** None
    - **Build command:** (leave blank)
    - **Build output directory:** `site`
@@ -18,8 +19,7 @@ The static site lives in `site/` — plain HTML/CSS/JS, no build step required.
 
 - `site/shop.html` — replace the `href="#"` on the "Shop Now on Printify" button with your
   real Printify Pop-up Store URL (Printify dashboard → My Stores → Pop-up Store).
-- Swap the gray placeholder `.media-box` divs across all pages for real `<img>` tags once
-  you've exported photos/logos from Wix into `site/assets/`.
+- Fill the gaps listed in `site/assets/README.md`.
 
 ## 3. Point your domain at it (do this last, after testing)
 
