@@ -70,14 +70,6 @@ header.site {
   text-decoration: none;
 }
 .main-logo img { width: 150px; height: auto; }
-.main-logo .name {
-  font-size: clamp(11px, 2.4vw, 14px);
-  color: var(--pink);
-  letter-spacing: 0.05em;
-  text-align: center;
-  margin-top: 4px;
-}
-.main-logo .name em { color: var(--yellow); font-style: normal; }
 
 @media (max-width: 640px) {
   /* Main logo on top, the two team logos side by side underneath */
