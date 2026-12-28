@@ -302,7 +302,7 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .hero.bottom { margin: 40px 0 0; }
 @media (max-width: 640px) { .hero { aspect-ratio: 16/9; } }
 .product-img.logo.flush { padding: 0; }
-.product-img.cutout { object-fit: contain; padding: 14px; background: radial-gradient(circle, #5a5a66 0%, var(--surface-2) 72%); }
+.product-img.cutout { object-fit: contain; padding: 14px; background: #34343d; }
 .cup-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
 table.sched tr.playoff td, .playoff-key { color: var(--yellow); }
 .masters-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
@@ -312,6 +312,7 @@ table.sched .tag { color: var(--yellow); font-weight: 600; }
 table.sched .race-sponsor { color: var(--dim); }
 table.sched tr.jewel td { background: rgba(252,238,33,.08); }
 table.sched tr.special td { background: rgba(124,58,237,.18); }
+.and-more { font-family: 'Orbitron', sans-serif; font-size: 22px; color: var(--text); margin: 0 0 14px; }
 .league-logo { width: 150px; margin: 8px auto 0; }
 .series-sponsors { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 36px; margin: 0 0 22px; }
 .series-sponsors img { height: 64px; width: auto; max-width: 180px; object-fit: contain; }
