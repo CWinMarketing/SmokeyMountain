@@ -7,6 +7,7 @@
 <meta name="description" content="Smokey Mountain Racing — sim racing team: Blue Ridge Racing, Appalachian Mountain Autosport. Events, driver roster, charity races, league schedules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,13 +18,8 @@
       <div class="sublogo blueridge"><img src="assets/logo-blue-ridge.webp" alt="Blue Ridge Racing"></div>
 
       <a href="index.html" class="main-logo">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 48 L22 14 L32 32 L40 20 L60 48 Z" stroke="#FCEE21" stroke-width="3" stroke-linejoin="round" fill="none"/>
-          <path d="M20 48 Q32 34 44 48" stroke="#EC0F9E" stroke-width="3" fill="none"/>
-          <circle cx="24" cy="48" r="4" fill="#EC0F9E"/>
-          <circle cx="40" cy="48" r="4" fill="#EC0F9E"/>
-        </svg>
-        <span class="name">Smokey Mountain<em>Racing</em></span>
+        <img src="assets/logo-smr.webp" alt="">
+        <span class="name">Smokey Mountain <em>Racing</em></span>
       </a>
 
       <div class="sublogo appalachian"><img src="assets/logo-appalachian.webp" alt="Appalachian Mountain Autosport"></div>
@@ -45,12 +41,14 @@
 <main>
   <div class="wrap stack">
 
+    <img class="hero" src="assets/photo-daytona-21.webp" alt="The #21 Outlier Speed Co. car under the flag stand at Daytona">
+
     <div>
       <h1 class="h1">Events</h1>
       <div class="grid-2">
         <div class="card">
           <h2 class="h2">SMR Charity Races</h2>
-          <img class="media-img" src="assets/car-colton-gardner.webp" alt="Colton Gardner's #40 race car">
+          <img class="media-img" src="assets/photo-late-model-restart.webp" alt="Late model field lined up for a restart">
           <p class="dim">Twice-yearly iRacing charity events — hard racing, bigger cause.</p>
           <div class="actions">
             <a class="btn btn-primary" href="charity.html">More Info</a>
@@ -59,8 +57,8 @@
         </div>
         <div class="card">
           <h2 class="h2">League Races</h2>
-          <img class="media-img" src="assets/car-garrett-jarnagin.webp" alt="Garrett Jarnagin's #32 race car">
-          <p class="dim">Weekly series across Wednesday Night Dash &amp; Spartan Simracing League.</p>
+          <img class="media-img" src="assets/photo-team-pack.webp" alt="Team cars running together in a pack">
+          <p class="dim">Weekly series including the HyperShift Cup, Wednesday Night Dash and Spartan Simracing League.</p>
           <div class="actions">
             <a class="btn btn-primary" href="league.html">Schedules and Info</a>
           </div>
@@ -72,7 +70,7 @@
       <h1 class="h1" style="margin-bottom:24px;">Team Store</h1>
       <div class="grid-3">
         <div class="card">
-          <img class="product-img" src="assets/product-smr-hoodie.webp" alt="Gray hoodie with mountain logo">
+          <img class="product-img logo flush" src="assets/logo-smr-shop.webp" alt="SMR Shop logo">
           <div style="font-weight:700;">SMR Shop</div>
         </div>
         <div class="card">
@@ -109,10 +107,16 @@
 <script>
   var sponsors = ["SMR Shop", "James E. Ellis, P.L.S.", "French Broad Water & Fire Rescue",
     "Spartan Simracing Graphix", "Stadium Scene TV", "Outlier Speed Co.",
-    "AppalachianChillBilly", "NC State Defense Force"];
+    "AppalachianChillBilly", "NC State Defense Force", "DUBBY", "Royal Diecast",
+    "Inside Lane Productions"];
   var logos = {
     "French Broad Water & Fire Rescue": "sponsor-french-broad",
-    "AppalachianChillBilly": "sponsor-chillbilly"
+    "AppalachianChillBilly": "sponsor-chillbilly",
+    "SMR Shop": "logo-smr-shop",
+    "NC State Defense Force": "sponsor-nc-defense-force",
+    "DUBBY": "sponsor-dubby",
+    "Royal Diecast": "sponsor-royal-diecast",
+    "Inside Lane Productions": "sponsor-inside-lane"
   };
   var grid = document.getElementById('sponsorGrid');
   sponsors.forEach(function (s) {

@@ -7,7 +7,8 @@ Web-sized copies (WebP) of the images exported from Wix. Keep the original files
 - `sponsor-*` sponsor logos
 - `product-*` store photos
 
-Still missing: a standalone Smokey Mountain Racing logo (the header uses a drawn stand-in),
-car images for JP Jones, Robert Lewis, Jacob Barker and Wesley Fuge, and name-plates for
-Robert Lewis and Garrett Jarnagin. To add a roster image, drop it here with the matching name
-and set its flag to `true` in `roster.html`.
+- `photo-*` race screenshots, `schedule-*` league posters
+
+Still missing: car images for Robert Lewis and Wesley Fuge, and logos for James E. Ellis,
+Spartan Simracing Graphix, Stadium Scene TV and Outlier Speed Co. To add a roster image,
+drop it here with the matching name and set its flag to `true` in `roster.html`.
