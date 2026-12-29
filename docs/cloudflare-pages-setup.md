@@ -15,20 +15,22 @@ The static site lives in `site/` — plain HTML/CSS/JS, no build step required.
 5. Deploy. Cloudflare gives you a temporary URL like `smokeymountain.pages.dev` — use this
    to test everything before touching your real domain.
 
-## 2. Before going live, replace placeholders
+## 2. Before going live
 
-- `site/shop.html` — replace the `href="#"` on the "Shop Now on Printify" button with your
-  real Printify Pop-up Store URL (Printify dashboard → My Stores → Pop-up Store).
+- The Shop page button points to the Printify store: https://smr-shop.printify.me/
 - Fill the gaps listed in `docs/site-assets.md`.
 
-## 3. Point your domain at it (do this last, after testing)
+## 3. Point the domain at it (do this last, after testing)
 
-Once you're happy with the `*.pages.dev` preview:
+The domain is managed in Wix. An apex domain (`smokey-mountain-racing.com`) on Pages needs
+its nameservers on Cloudflare; a subdomain (`www`) only needs a CNAME record.
 
-1. In Cloudflare Pages, go to the project → **Custom domains** → **Set up a custom domain**
-   → enter `smokey-mountain-racing.com` (and `www.smokey-mountain-racing.com` if used).
-2. If your domain's DNS isn't already on Cloudflare, you'll be walked through changing your
-   nameservers at your domain registrar to Cloudflare's — this is the step that actually
-   moves traffic off Wix, so don't do it until the new site is fully tested.
-3. Wix will keep serving the site until this DNS change propagates (can take minutes to
-   hours). Once confirmed working, you can cancel the Wix plan if desired.
+1. In Wix, open Domains and note whether the domain was bought through Wix, and whether
+   you can change its nameservers. Export the DNS records first (email records especially).
+2. Add the domain to Cloudflare as a zone and check the imported DNS records.
+3. Change the nameservers to the two Cloudflare gives you. If Wix will not allow that,
+   transfer the domain: Domain Actions → Transfer away from Wix, then give the emailed
+   authorization code to the new registrar.
+4. In the Pages project → Custom domains, add `www.smokey-mountain-racing.com` and
+   `smokey-mountain-racing.com`.
+5. Keep the Wix plan active until the new site is confirmed working on the domain.
