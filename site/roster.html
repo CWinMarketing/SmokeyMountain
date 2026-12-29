@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driver Roster — Smokey Mountain Racing</title>
-<meta name="description" content="Smokey Mountain Racing driver roster — Smokey Mountain Racing, Blue Ridge Racing, and Appalachian Mountain Autosport teams.">
+<meta name="description" content="The Smokey Mountain Racing team roster: meet our drivers and their cars.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -43,22 +43,9 @@
 
 <main>
   <div class="wrap">
-    <h1 class="h1">Team Rosters</h1>
+    <h1 class="h1">Team Roster</h1>
 
-    <div class="team-block">
-      <h2 class="h2" style="text-align:center;">Smokey Mountain Racing</h2>
-      <div class="grid-4" id="teamSMR"></div>
-    </div>
-
-    <div class="team-block team-blueridge" style="margin-top:40px;">
-      <h2 class="h2">Blue Ridge Racing</h2>
-      <div class="grid-4" id="teamBR"></div>
-    </div>
-
-    <div class="team-block team-appalachian" style="margin-top:40px;">
-      <h2 class="h2">Appalachian Mountain Autosport</h2>
-      <div class="grid-4" id="teamAMA"></div>
-    </div>
+    <div class="roster-grid" id="roster"></div>
   </div>
 </main>
 
@@ -71,14 +58,14 @@
 
 <script>
   // [number, name, has car image, has name-plate image]
-  var rosters = {
-    teamSMR: [["40","Colton Gardner",true,true],["49","Chris Fuge",true,true],["21","JP Jones",true,true],["32","Garrett Jarnagin",true,true]],
-    teamBR: [["14","Robert Lewis",true,true],["19","Connor Fuge",true,true],["2","Jacob Barker",true,true]],
-    teamAMA: [["18","Hunter Hughes",true,true],["34","Chad Winstead",true,true],["68","Wesley Fuge",true,true]]
-  };
-  Object.keys(rosters).forEach(function (id) {
-    var container = document.getElementById(id);
-    rosters[id].forEach(function (d) {
+  var drivers = [
+    ["40","Colton Gardner",true,true],["49","Chris Fuge",true,true],["21","JP Jones",true,true],["32","Garrett Jarnagin",true,true],
+    ["14","Robert Lewis",true,true],["19","Connor Fuge",true,true],["2","Jacob Barker",true,true],
+    ["18","Hunter Hughes",true,true],["34","Chad Winstead",true,true],["68","Wesley Fuge",true,true],
+    ["00","John Corey",true,true]
+  ];
+  var container = document.getElementById('roster');
+  drivers.forEach(function (d) {
       var name = d[1];
       var slug = name.toLowerCase().replace(/ /g, '-');
       var card = document.createElement('div');
@@ -91,7 +78,6 @@
           (d[3] ? '<img src="assets/name-' + slug + '.webp" alt="' + name + '">' : name) +
         '</div>';
       container.appendChild(card);
-    });
   });
 </script>
 <script src="script.js"></script>

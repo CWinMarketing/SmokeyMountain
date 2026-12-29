@@ -278,8 +278,14 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
 .stack { display: flex; flex-direction: column; gap: 44px; }
 
 /* ---------------- Driver roster ---------------- */
-.team-block { margin-bottom: 8px; }
-.team-block .h2 { text-align: center; }
+.roster-grid {
+  --cols: 1; --gap: 18px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap);
+}
+.roster-grid .driver-card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+@media (min-width: 440px) { .roster-grid { --cols: 2; } }
+@media (min-width: 660px) { .roster-grid { --cols: 3; } }
+@media (min-width: 880px) { .roster-grid { --cols: 4; } }
 .driver-card { text-align: center; }
 .driver-card .soon { font-size: 13px; font-weight: 600; color: var(--dim); }
 .driver-card .media-box, .driver-card .media-img { aspect-ratio: 16/9; margin-bottom: 10px; }
@@ -288,8 +294,6 @@ p, li { font-size: 16px; line-height: 1.65; color: var(--text); }
   min-height: 72px; display: flex; align-items: center; justify-content: center;
 }
 .driver-card .dname img { max-height: 72px; max-width: 100%; object-fit: contain; }
-.team-blueridge .h2 { color: var(--blueridge); }
-.team-appalachian .h2 { color: var(--appalachian); }
 
 /* ---------------- Charity ---------------- */
 .charity-layout {
